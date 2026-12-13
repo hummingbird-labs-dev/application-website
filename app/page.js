@@ -60,6 +60,18 @@ export default function Home() {
             </article>
           ))}
         </div>
+        <section className="showcase" aria-labelledby="arch-title">
+          <div className="showcase-head">
+            <h2 id="arch-title">Architecture</h2>
+            <a href="/architecture">Open full screen &rarr;</a>
+          </div>
+          <iframe
+            className="diagram"
+            src="/homelab-architecture.html?embed=1"
+            title="Hummingbird Labs homelab architecture diagram"
+            loading="lazy"
+          />
+        </section>
       </main>
       <footer className="foot">
         <a href="https://github.com/hummingbird-labs-dev">github.com/hummingbird-labs-dev</a>
