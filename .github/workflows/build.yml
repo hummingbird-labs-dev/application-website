@@ -1,4 +1,4 @@
-name: build
+name: build-and-deploy
 
 on:
   pull_request:
@@ -11,10 +11,11 @@ permissions:
 env:
   IMAGE: registry.lan.hummingbirdlabs.dev/site
   MAJOR_MINOR: "1.0"
+  NAMESPACE: site
 
 jobs:
   build:
-    # The registry is only reachable on the LAN, so builds run on in-cluster ARC runners.
+    # The registry and cluster API are only reachable from the LAN, so this runs on in-cluster ARC runners.
     runs-on: arc-runner-set
     steps:
       - uses: actions/checkout@v4
@@ -28,8 +29,6 @@ jobs:
           context: .
           push: false
 
-      # Flux image automation selects the highest semver tag, so every main build
-      # gets a monotonically increasing patch version alongside the commit SHA.
       - name: Build and push (main)
         if: github.event_name == 'push'
         uses: docker/build-push-action@v6
@@ -40,3 +39,23 @@ jobs:
             ${{ env.IMAGE }}:${{ env.MAJOR_MINOR }}.${{ github.run_number }}
             ${{ env.IMAGE }}:sha-${{ github.sha }}
             ${{ env.IMAGE }}:latest
+
+      # Push deploy: the runner's in-cluster service account is bound to a namespace-scoped
+      # Role (platform/platform/deploy-targets/site), so kubectl needs no kubeconfig.
+      - name: Install kubectl
+        if: github.event_name == 'push'
+        run: |
+          version=$(curl -fsSL https://dl.k8s.io/release/stable.txt)
+          mkdir -p "$HOME/bin"
+          curl -fsSL -o "$HOME/bin/kubectl" "https://dl.k8s.io/release/${version}/bin/linux/amd64/kubectl"
+          chmod +x "$HOME/bin/kubectl"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+      - name: Deploy
+        if: github.event_name == 'push'
+        run: |
+          host=$(kubectl -n "$NAMESPACE" get secret site-secret -o jsonpath='{.data.SITE_URL}' | base64 -d)
+          test -n "$host"
+          sed -e "s|__IMAGE__|${IMAGE}:sha-${GITHUB_SHA}|" -e "s|__HOST__|${host}|" deploy/*.yaml \
+            | kubectl apply -f -
+          kubectl -n "$NAMESPACE" rollout status deployment/site --timeout=180s

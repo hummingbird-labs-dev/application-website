@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: site
+  namespace: site
+  labels:
+    app.kubernetes.io/name: site
+spec:
+  selector:
+    app.kubernetes.io/name: site
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: site
+  namespace: site
+  labels:
+    app.kubernetes.io/name: site
+spec:
+  ingressClassName: nginx
+  rules:
+    # __HOST__ is replaced by the deploy workflow with SITE_URL from the Infisical-synced secret.
+    - host: __HOST__
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: site
+                port:
+                  number: 80
