@@ -1,41 +1,69 @@
+import SiteHeader from './components/SiteHeader';
+
+const marks = {
+  code: (
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <polygon points="4,60 4,4 40,4" className="i-red" />
+      <polygon points="60,4 60,60 24,60" className="i-blue" />
+    </svg>
+  ),
+  git: (
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <polygon points="4,32 32,4 60,32 32,60" className="i-blue" />
+      <polygon points="32,4 60,32 32,32" className="i-red" />
+    </svg>
+  ),
+  observe: (
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <polygon points="4,60 24,12 44,60" className="i-red" />
+      <polygon points="24,60 44,24 60,60" className="i-blue" />
+    </svg>
+  ),
+  secure: (
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <polygon points="8,8 56,8 56,36 32,60 8,36" className="i-blue" />
+      <polygon points="32,8 56,8 56,36 32,36" className="i-red" />
+    </svg>
+  ),
+};
+
 const pillars = [
-  ['Infrastructure as code', 'Terraform and Ansible build every host from version control.'],
-  ['GitOps delivery', 'Flux reconciles the cluster from git. Every change is reviewable and reversible.'],
-  ['Observability', 'Prometheus and Grafana make every service measurable.'],
-  ['Secure by default', 'Least privilege, secrets out of git, and a deliberately small edge.'],
+  ['code', 'Infrastructure as code', 'Terraform and Ansible build every host from version control.'],
+  ['git', 'GitOps delivery', 'Flux reconciles the cluster from git. Every change is reviewable and reversible.'],
+  ['observe', 'Observability', 'Prometheus and Grafana make every service measurable.'],
+  ['secure', 'Secure by default', 'Least privilege, secrets out of git, and a deliberately small edge.'],
 ];
 
 export default function Home() {
   return (
-    <main>
-      <header>
-        <img
-          className="logo"
-          src="/logo.png"
-          alt="Hummingbird Labs origami hummingbird logo"
-          width="96"
-          height="102"
-        />
-        <h1>Hummingbird Labs</h1>
-        <p className="tagline">
-          A self-hosted platform engineering lab: a homelab operated with
-          production habits.
-        </p>
-      </header>
-      <section>
-        {pillars.map(([title, text]) => (
-          <article key={title}>
-            <h2>{title}</h2>
-            <p>{text}</p>
-          </article>
-        ))}
-      </section>
-      <nav>
-        <a href="/architecture">View the architecture diagram &rarr;</a>
-      </nav>
-      <footer>
+    <>
+      <SiteHeader current="/" />
+      <main>
+        <div className="grid">
+          <section className="cell hero">
+            <h1>A homelab run with production habits.</h1>
+            <p>
+              Hummingbird Labs is a self-hosted platform engineering lab: infrastructure as code,
+              GitOps delivery, observability and secure networking, documented in public.
+            </p>
+          </section>
+          <a className="cell cell-link feature" href="/architecture">
+            <strong>See how it fits together</strong>
+            <span>The homelab and Kubernetes cluster, end to end.</span>
+            <span className="go" aria-hidden="true">&rarr;</span>
+          </a>
+          {pillars.map(([mark, title, text]) => (
+            <article key={title} className="cell pillar">
+              {marks[mark]}
+              <h2>{title}</h2>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+      </main>
+      <footer className="foot">
         <a href="https://github.com/hummingbird-labs-dev">github.com/hummingbird-labs-dev</a>
       </footer>
-    </main>
+    </>
   );
 }
