@@ -12,6 +12,9 @@ env:
   IMAGE: registry.lan.hummingbirdlabs.dev/site
   MAJOR_MINOR: "1.0"
   NAMESPACE: site
+  CHART: oci://registry.lan.hummingbirdlabs.dev/charts/nextjs
+  # Pinned; bump deliberately after the new chart version is published from platform.
+  CHART_VERSION: 1.0.0
 
 jobs:
   build:
@@ -54,22 +57,12 @@ jobs:
       - uses: azure/setup-helm@v4
         if: github.event_name == 'push'
 
-      # The platform repo is public, so no token is needed to fetch the shared chart.
-      - name: Fetch shared chart
-        if: github.event_name == 'push'
-        uses: actions/checkout@v4
-        with:
-          repository: hummingbird-labs-dev/platform
-          ref: main
-          path: platform
-          sparse-checkout: charts/nextjs
-
       - name: Deploy
         if: github.event_name == 'push'
         run: |
           host=$(kubectl -n "$NAMESPACE" get secret site-secret -o jsonpath='{.data.SITE_URL}' | base64 -d)
           test -n "$host"
-          helm upgrade --install site platform/charts/nextjs \
+          helm upgrade --install site "$CHART" --version "$CHART_VERSION" \
             --namespace "$NAMESPACE" \
             --values deploy/values.yaml \
             --set image.tag="sha-${GITHUB_SHA}" \
