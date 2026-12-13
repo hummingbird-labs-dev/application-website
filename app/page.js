@@ -30,6 +30,9 @@ export default function Home() {
           </article>
         ))}
       </section>
+      <nav>
+        <a href="/architecture">View the architecture diagram &rarr;</a>
+      </nav>
       <footer>
         <a href="https://github.com/hummingbird-labs-dev">github.com/hummingbird-labs-dev</a>
       </footer>
