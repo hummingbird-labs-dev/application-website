@@ -4,6 +4,7 @@ export const metadata = {
   title: 'Hummingbird Labs',
   description:
     'A self-hosted platform engineering lab: a homelab operated with production habits.',
+  icons: { icon: '/icon.png', apple: '/apple-touch-icon.png' },
 };
 
 export default function RootLayout({ children }) {

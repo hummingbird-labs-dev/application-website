@@ -9,6 +9,13 @@ export default function Home() {
   return (
     <main>
       <header>
+        <img
+          className="logo"
+          src="/logo.png"
+          alt="Hummingbird Labs origami hummingbird logo"
+          width="96"
+          height="102"
+        />
         <h1>Hummingbird Labs</h1>
         <p className="tagline">
           A self-hosted platform engineering lab: a homelab operated with
