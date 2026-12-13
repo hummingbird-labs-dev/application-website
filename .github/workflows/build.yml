@@ -64,7 +64,7 @@ jobs:
           test -n "$host"
           helm upgrade --install site "$CHART" --version "$CHART_VERSION" \
             --namespace "$NAMESPACE" \
-            --values deploy/values.yaml \
+            --values .github/values.yaml \
             --set image.tag="sha-${GITHUB_SHA}" \
             --set ingress.host="$host" \
             --atomic --wait --timeout 3m
