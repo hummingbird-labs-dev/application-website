@@ -1,0 +1,8 @@
+# Values for the shared platform chart (platform/charts/nextjs).
+# image.tag and ingress.host are set by the deploy workflow.
+fullnameOverride: site
+
+image:
+  repository: registry.lan.hummingbirdlabs.dev/site
+
+replicaCount: 2
