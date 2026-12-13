@@ -54,13 +54,24 @@ jobs:
       - uses: azure/setup-helm@v4
         if: github.event_name == 'push'
 
+      # The platform repo is public, so no token is needed to fetch the shared chart.
+      - name: Fetch shared chart
+        if: github.event_name == 'push'
+        uses: actions/checkout@v4
+        with:
+          repository: hummingbird-labs-dev/platform
+          ref: main
+          path: platform
+          sparse-checkout: charts/nextjs
+
       - name: Deploy
         if: github.event_name == 'push'
         run: |
           host=$(kubectl -n "$NAMESPACE" get secret site-secret -o jsonpath='{.data.SITE_URL}' | base64 -d)
           test -n "$host"
-          helm upgrade --install site deploy/chart \
+          helm upgrade --install site platform/charts/nextjs \
             --namespace "$NAMESPACE" \
+            --values deploy/values.yaml \
             --set image.tag="sha-${GITHUB_SHA}" \
             --set ingress.host="$host" \
             --atomic --wait --timeout 3m
