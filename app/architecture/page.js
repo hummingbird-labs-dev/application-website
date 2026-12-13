@@ -1,3 +1,4 @@
+import DiagramFrame from '../components/DiagramFrame';
 import SiteHeader from '../components/SiteHeader';
 
 export const metadata = {
@@ -17,12 +18,7 @@ export default function Architecture() {
             <a href="/homelab-architecture.html">Open full screen</a>
           </p>
         </div>
-        <iframe
-          className="diagram"
-          src="/homelab-architecture.html?embed=1"
-          title="Hummingbird Labs homelab and Kubernetes architecture diagram"
-          loading="lazy"
-        />
+        <DiagramFrame />
       </main>
     </>
   );

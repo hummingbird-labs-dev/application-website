@@ -1,3 +1,4 @@
+import DiagramFrame from './components/DiagramFrame';
 import SiteHeader from './components/SiteHeader';
 
 const marks = {
@@ -65,12 +66,7 @@ export default function Home() {
             <h2 id="arch-title">Architecture</h2>
             <a href="/architecture">Open full screen &rarr;</a>
           </div>
-          <iframe
-            className="diagram"
-            src="/homelab-architecture.html?embed=1"
-            title="Hummingbird Labs homelab architecture diagram"
-            loading="lazy"
-          />
+          <DiagramFrame />
         </section>
       </main>
       <footer className="foot">
