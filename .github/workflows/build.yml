@@ -60,7 +60,7 @@ jobs:
       - name: Deploy
         if: github.event_name == 'push'
         run: |
-          host=$(kubectl -n "$NAMESPACE" get secret site-secret -o jsonpath='{.data.SITE_URL}' | base64 -d)
+          host=$(kubectl -n "$NAMESPACE" get secret site-secret -o jsonpath='{.data.SITE_HOSTNAME}' | base64 -d)
           test -n "$host"
           helm upgrade --install site "$CHART" --version "$CHART_VERSION" \
             --namespace "$NAMESPACE" \
