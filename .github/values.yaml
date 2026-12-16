@@ -6,3 +6,14 @@ image:
   repository: registry.lan.hummingbirdlabs.dev/site
 
 replicaCount: 2
+
+# Namespace, network policy and Infisical sync are created by the chart.
+infisical:
+  enabled: true
+  secretPath: /applications/site
+  keys:
+    - name: SITE_HOSTNAME
+      hostname: true
+
+ingress:
+  hostFromSecretKey: SITE_HOSTNAME

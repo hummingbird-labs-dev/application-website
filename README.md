@@ -22,6 +22,6 @@ docker run --rm -p 8080:8080 site   # health: /healthz
 `.github/workflows/build.yml` runs on the in-cluster `arc-runner-set` runners (the registry and cluster API are LAN-only):
 
 - Pull requests: build only.
-- Push to `main`: pushes `registry.lan.hummingbirdlabs.dev/site` tagged `1.0.<run_number>`, `sha-<commit>`, and `latest`, then deploys the `sha-` tag with `helm upgrade --install --atomic` of the shared `nextjs` chart (pinned version from `oci://registry.lan.hummingbirdlabs.dev/charts`, values in `.github/values.yaml`) into the `site` namespace (hostname from the `site-secret` Secret, synced from Infisical `SITE_HOSTNAME`).
+- Push to `main`: pushes `registry.lan.hummingbirdlabs.dev/site` tagged `1.0.<run_number>`, `sha-<commit>`, and `latest`, then deploys the `sha-` tag with `helm upgrade --install --create-namespace --take-ownership --atomic` of the shared `nextjs` chart (pinned version from `oci://registry.lan.hummingbirdlabs.dev/charts`, values in `.github/values.yaml`). The chart creates the `site` namespace, network policy and the Infisical sync (`SITE_HOSTNAME` from `/applications/site` into `site-secret`); the Ingress host is read from that Secret, so the very first deploy creates the Secret and the next run creates the Ingress.
 
-Flux is not involved in app deploys. See `platform/docs/deploy-an-app.md` for the pattern and the one-time platform prerequisites.
+Flux is not involved in app deploys. See `platform/docs/deploy-an-app.md` for the pattern and the runner permissions.
