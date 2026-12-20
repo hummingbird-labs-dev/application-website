@@ -9,12 +9,12 @@ permissions:
   contents: read
 
 env:
-  IMAGE: registry.lan.hummingbirdlabs.dev/site
+  IMAGE: registry.lan.hummingbirdlabs.dev/application-website
   MAJOR_MINOR: "1.0"
-  NAMESPACE: site
+  NAMESPACE: applications
   CHART: oci://registry.lan.hummingbirdlabs.dev/charts/nextjs
   # Pinned; bump deliberately after the new chart version is published from platform.
-  CHART_VERSION: 1.1.1
+  CHART_VERSION: 1.2.0
 
 jobs:
   build:
@@ -45,17 +45,9 @@ jobs:
 
       # Push deploy: the chart creates the namespace, network policy and Infisical sync; the runner's
       # in-cluster service account is bound to the platform `app-deployer` ClusterRole, so no kubeconfig.
-      # Helm stores release state in the namespace, so it must exist before `helm install`; the chart's
-      # Namespace template (PSA labels) then adopts it via --take-ownership.
-      - name: Install kubectl
-        if: github.event_name == 'push'
-        run: |
-          mkdir -p "$HOME/bin"
-          version=$(curl -fsSL https://dl.k8s.io/release/stable.txt)
-          curl -fsSL -o "$HOME/bin/kubectl" "https://dl.k8s.io/release/${version}/bin/linux/amd64/kubectl"
-          chmod +x "$HOME/bin/kubectl"
-          echo "$HOME/bin" >> "$GITHUB_PATH"
-
+      # Push deploy into the shared Flux-owned `applications` namespace (the chart does not create it):
+      # the chart creates the Infisical sync, Service and Ingress; the runner's in-cluster service
+      # account is bound to the platform `app-deployer` ClusterRole, so no kubeconfig.
       - uses: azure/setup-helm@v4
         if: github.event_name == 'push'
         with:
@@ -65,8 +57,7 @@ jobs:
       - name: Deploy
         if: github.event_name == 'push'
         run: |
-          kubectl get namespace "$NAMESPACE" >/dev/null 2>&1 || kubectl create namespace "$NAMESPACE"
-          helm upgrade --install site "$CHART" --version "$CHART_VERSION" \
+          helm upgrade --install application-website "$CHART" --version "$CHART_VERSION" \
             --namespace "$NAMESPACE" --take-ownership \
             --values .github/values.yaml \
             --set image.tag="sha-${GITHUB_SHA}" \

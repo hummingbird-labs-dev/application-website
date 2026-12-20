@@ -3,11 +3,19 @@
 fullnameOverride: site
 
 image:
-  repository: registry.lan.hummingbirdlabs.dev/site
+  repository: registry.lan.hummingbirdlabs.dev/application-website
 
 replicaCount: 2
 
-# Namespace, network policy and Infisical sync are created by the chart.
+# `applications` is owned by Flux (it already has default-deny-ingress allowing ingress-nginx);
+# the chart must not create the Namespace or a duplicate network policy.
+namespace:
+  create: false
+
+networkPolicy:
+  enabled: false
+
+# The chart creates the Infisical sync.
 infisical:
   enabled: true
   secretPath: /applications/site
