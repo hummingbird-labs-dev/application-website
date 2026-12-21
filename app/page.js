@@ -46,6 +46,7 @@ export default function Home() {
             <p>
               Hummingbird Labs is a self-hosted platform engineering lab: infrastructure as code,
               GitOps delivery, observability and secure networking, documented in public.
+              The homelab is extremely ephemeral: built to be torn down and rebuilt from code at any time.
             </p>
           </section>
           <a className="cell cell-link feature" href="/architecture">
