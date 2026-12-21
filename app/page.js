@@ -42,7 +42,7 @@ export default function Home() {
       <main>
         <div className="grid">
           <section className="cell hero">
-            <h1>A homelab that is extremely ephemeral.</h1>
+            <h1>A homelab that’s extremely ephemeral.</h1>
             <p>
               Hummingbird Labs is a self-hosted platform engineering lab run with production habits:
               infrastructure as code, GitOps delivery, observability and secure networking,
