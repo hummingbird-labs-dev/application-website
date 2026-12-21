@@ -1,6 +1,6 @@
 # Values for the shared platform chart (platform/charts/nextjs).
 # image.tag and ingress.host are set by the deploy workflow.
-fullnameOverride: site
+fullnameOverride: website
 
 image:
   repository: registry.platform-services.svc.cluster.local/application-website
@@ -17,4 +17,4 @@ networkPolicy:
 
 # Host is <subdomain>.<domain>; the domain comes from the platform cluster-vars ConfigMap.
 ingress:
-  subdomain: site
+  subdomain: website
