@@ -9,10 +9,10 @@ permissions:
   contents: read
 
 env:
-  IMAGE: registry.lan.hummingbirdlabs.dev/application-website
+  IMAGE: registry.platform-services.svc.cluster.local/application-website
   MAJOR_MINOR: "1.0"
   NAMESPACE: applications
-  CHART: oci://registry.lan.hummingbirdlabs.dev/charts/nextjs
+  CHART: oci://registry.platform-services.svc.cluster.local/charts/nextjs
   # Pinned; bump deliberately after the new chart version is published from platform.
   CHART_VERSION: 1.2.0
 
