@@ -387,3 +387,97 @@ h2 {
 .showcase-head a {
   font-weight: 500;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+
+.jump a {
+  padding: 0.55rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-weight: 500;
+  font-size: 1rem;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), transform 0.4s var(--ease);
+}
+
+.jump a:hover,
+.jump a:focus-visible {
+  background: var(--ink);
+  color: var(--bg);
+  transform: translateY(-2px);
+}
+
+.repos {
+  display: grid;
+  gap: var(--gap);
+  margin-top: 3.5rem;
+}
+
+.repo {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1.5rem 3rem;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  scroll-margin-top: 1.5rem;
+}
+
+.repo h2 {
+  font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+  letter-spacing: -0.025em;
+}
+
+.kicker {
+  margin: 0 0 0.5rem;
+  color: var(--red);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.repo .lead {
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+}
+
+.repo-head > a {
+  font-weight: 500;
+}
+
+.repo ul {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.repo li {
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--blue);
+}
+
+@media (max-width: 60rem) {
+  .repo {
+    grid-template-columns: 1fr;
+  }
+}

@@ -35,6 +35,45 @@ const pillars = [
   ['secure', 'Secure by default', 'Least privilege, secrets out of git, and a deliberately small edge.'],
 ];
 
+const repos = [
+  {
+    id: 'terraform',
+    kicker: 'Terraform',
+    title: 'Infrastructure',
+    repo: 'infrastructure',
+    lead: 'Terraform source for the Proxmox infrastructure: the virtual machines and containers everything else runs on.',
+    points: [
+      'Reusable modules for a cloud-init virtual machine and for an LXC container, composed by one homelab environment that holds the desired state.',
+      'Spans a multi-node Proxmox cluster, with per-VM placement and a per-node copy of the cloud-init template.',
+      'Credentials and state stay local and out of git. Every change goes through a reviewed plan before it is applied, and the whole environment can be destroyed and recreated from code.',
+    ],
+  },
+  {
+    id: 'ansible',
+    kicker: 'Ansible',
+    title: 'Configuration',
+    repo: 'configuration',
+    lead: 'Ansible configuration for the hosts Terraform creates: it turns bare machines into working ones.',
+    points: [
+      'Playbooks for the Kubernetes control plane and workers, the external and internal Caddy edge hosts, node_exporter for Prometheus, and SSH key distribution.',
+      'Shared task files keep the playbooks small and reusable. Workers join the cluster by being listed in the inventory and re-running the playbook.',
+      'The edge playbooks only bootstrap the hosts. Caddy config and secrets are deployed by the edge repo pipeline, never committed here, and every run is previewed with check mode first.',
+    ],
+  },
+  {
+    id: 'platform',
+    kicker: 'Kubernetes and GitOps',
+    title: 'Platform',
+    repo: 'platform',
+    lead: 'The declarative source of truth for the Kubernetes platform, reconciled by Flux.',
+    points: [
+      'Cluster bootstrap, namespaces with default-deny network policies, and shared controllers for load balancing, ingress and CI runners.',
+      'Shared services such as secrets management, Postgres, Airflow, an image registry and monitoring, plus reusable Helm charts.',
+      'Cluster state is reconciled from git, so changes are reviewable and reversible. Applications are not deployed from here: each one ships from its own repo using the shared charts.',
+    ],
+  },
+];
+
 export default function Home() {
   return (
     <>
@@ -48,6 +87,13 @@ export default function Home() {
               infrastructure as code, GitOps delivery, observability and secure networking,
               documented in public. Extremely ephemeral by design: torn down and rebuilt from code at any time.
             </p>
+            <nav className="jump" aria-label="The three repositories">
+              {repos.map((r) => (
+                <a key={r.id} href={`#${r.id}`}>
+                  {r.title}
+                </a>
+              ))}
+            </nav>
           </section>
           <a className="cell cell-link feature" href="/architecture">
             <strong>See how it fits together</strong>
@@ -60,6 +106,25 @@ export default function Home() {
               <h2>{title}</h2>
               <p>{text}</p>
             </article>
+          ))}
+        </div>
+        <div className="repos">
+          {repos.map((r) => (
+            <section key={r.id} id={r.id} className="cell repo" aria-labelledby={`${r.id}-title`}>
+              <div className="repo-head">
+                <p className="kicker">{r.kicker}</p>
+                <h2 id={`${r.id}-title`}>{r.title}</h2>
+                <p className="lead">{r.lead}</p>
+                <a href={`https://github.com/hummingbird-labs-dev/${r.repo}`}>
+                  hummingbird-labs-dev/{r.repo} &rarr;
+                </a>
+              </div>
+              <ul>
+                {r.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+            </section>
           ))}
         </div>
         <section className="showcase" aria-labelledby="arch-title">
