@@ -42,11 +42,11 @@ export default function Home() {
       <main>
         <div className="grid">
           <section className="cell hero">
-            <h1>A homelab that’s extremely ephemeral.</h1>
+            <h1>A homelab built to disappear.</h1>
             <p>
               Hummingbird Labs is a self-hosted platform engineering lab run with production habits:
               infrastructure as code, GitOps delivery, observability and secure networking,
-              documented in public. Built to be torn down and rebuilt from code at any time.
+              documented in public. Extremely ephemeral by design: torn down and rebuilt from code at any time.
             </p>
           </section>
           <a className="cell cell-link feature" href="/architecture">
