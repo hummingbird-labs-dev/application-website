@@ -3,7 +3,7 @@
 fullnameOverride: website
 
 image:
-  repository: registry.platform-services.svc.cluster.local/application-website
+  repository: registry.lan.hummingbirdlabs.dev/application-website
 
 replicaCount: 2
 
