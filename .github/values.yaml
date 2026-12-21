@@ -1,5 +1,5 @@
 # Values for the shared platform chart (platform/charts/nextjs).
-# image.tag is set by the deploy workflow.
+# image.tag and ingress.host are set by the deploy workflow.
 fullnameOverride: site
 
 image:
@@ -15,5 +15,13 @@ namespace:
 networkPolicy:
   enabled: false
 
+# The chart creates the Infisical sync.
+infisical:
+  enabled: true
+  secretPath: /applications/site
+  keys:
+    - name: SITE_HOSTNAME
+      hostname: true
+
 ingress:
-  host: website.cluster
+  hostFromSecretKey: SITE_HOSTNAME
