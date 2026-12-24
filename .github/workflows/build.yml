@@ -10,7 +10,9 @@ permissions:
 env:
   IMAGE: registry.lan.hummingbirdlabs.dev/application-website
   MAJOR_MINOR: "1.0"
-  NAMESPACE: applications
+  NAMESPACE: applications-public
+  # Release history in ConfigMaps: the public runners have no access to Secrets.
+  HELM_DRIVER: configmap
   CHART: oci://registry.lan.hummingbirdlabs.dev/charts/nextjs
   # Pinned; bump deliberately after the new chart version is published from platform.
   CHART_VERSION: 1.3.0
@@ -18,7 +20,7 @@ env:
 jobs:
   build:
     # The registry and cluster API are only reachable from the LAN, so this runs on in-cluster ARC runners.
-    runs-on: arc-runner-set
+    runs-on: arc-runners-public
     steps:
       - uses: actions/checkout@v4
 
